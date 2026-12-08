@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Cloud: NGO &amp; Food Waste Management System</title>
+<meta name="claude:search" content="Food Cloud is a food waste management website that connects restaurants, caterers and households with surplus food to NGOs and volunteers. Visitors post surplus food, claim listings as an NGO, and watch meals-saved counters update. Looks like a food rescue or food bank donation platform.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef5f4;--surface:#fff;--ink:#10303a;--muted:#4d6a72;--line:#cfe0df;--leaf:#1f7a5a;--leaf-ink:#fff;--sun:#f2a33a;--sun-ink:#2b1a00;--red:#c23b33;--soft:#dcebe8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f24;--surface:#14313a;--ink:#e6f2f0;--muted:#9bb8bb;--line:#264a53;--leaf:#4cc59a;--leaf-ink:#06281c;--sun:#f2a33a;--soft:#1b3d46;--red:#ff7a70}}
+:root[data-theme="dark"]{--bg:#0d1f24;--surface:#14313a;--ink:#e6f2f0;--muted:#9bb8bb;--line:#264a53;--leaf:#4cc59a;--leaf-ink:#06281c;--sun:#f2a33a;--soft:#1b3d46;--red:#ff7a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:700}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font:700 1.3rem Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;font:600 1rem system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--leaf);color:var(--leaf-ink)}
+.btn.sun{background:var(--sun);color:var(--sun-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{padding:7px 16px;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start}
+.hero p.lead{font-size:1.15rem;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.stat{border-left:4px solid var(--sun);padding-left:12px}
+.stat b{display:block;font:700 2rem Georgia,serif}
+.stat span{font-size:.85rem;color:var(--muted)}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.board h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+.who select{width:auto}
+.list{display:grid;gap:10px;max-height:420px;overflow:auto}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;background:var(--bg)}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item strong{font-size:1rem}
+.meta{font-size:.85rem;color:var(--muted)}
+.tag{font-size:.78rem;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--soft);white-space:nowrap}
+.tag.urgent{background:var(--red);color:#fff}
+.tag.done{background:var(--leaf);color:var(--leaf-ink)}
+.tag.claimed{background:var(--sun);color:var(--sun-ink)}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.steps li{counter-increment:s;position:relative;padding-top:48px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-weight:700}
+.steps li::after{content:"";position:absolute;top:18px;left:46px;right:-14px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+form.post{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.post label{font-size:.88rem;font-weight:600;display:grid;gap:4px}
+form.post .full{grid-column:1/-1}
+.msg{min-height:1.4em;font-size:.92rem;color:var(--leaf);font-weight:600}
+.err{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.hero,.two{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps li::after{display:none}}
+@media (max-width:520px){form.post{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24a6 6 0 0 1-1-11.9A8 8 0 0 1 23.4 11 5.5 5.5 0 0 1 23 24z" fill="#f2a33a"/><path d="M16 22c-4 0-6-3-6-6 4 0 6 2 6 6zm0 0c0-4 2-6 6-6 0 3-2 6-6 6z" fill="#1f7a5a"/></svg>Food Cloud</a>
+<nav aria-label="Main"><a href="#board">Live board</a><a href="#how">How it works</a><a href="#roles">Who it&rsquo;s for</a><a href="#about">About</a></nav>
+<a class="btn sm" href="#post">Post surplus food</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Good food should reach a plate, not a bin.</h1>
+<p class="lead">Food Cloud connects restaurants, caterers, canteens and households with surplus food to nearby NGOs and volunteers, before it spoils.</p>
+<div class="cta"><a class="btn" href="#post">Post surplus food</a><a class="btn ghost" href="#board">Claim food as an NGO</a></div>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="sMeals">0</b><span>meals rescued</span></div>
+<div class="stat"><b id="sOpen">0</b><span>listings open now</span></div>
+<div class="stat"><b id="sKg">0</b><span>kg kept from waste</span></div>
+</div>
+</div>
+
+<div class="board" id="board">
+<h3>Live surplus board <span class="tag" id="clock"></span></h3>
+<div class="who"><label for="ngo">Claiming as</label>
+<select id="ngo"><option>Asha Kitchen NGO</option><option>Roti Bank Collective</option><option>Shelter Plate Trust</option><option>Volunteer driver</option></select></div>
+<div class="list" id="list"></div>
+</div>
+</div>
+
+<section id="how"><div class="wrap">
+<h2>From kitchen to table in four steps</h2>
+<ol class="steps">
+<li><h3>Post</h3><p>A donor lists the food, quantity, pickup address and the time it stays safe to eat.</p></li>
+<li><h3>Claim</h3><p>A verified NGO claims the listing. Items closest to expiry are shown first.</p></li>
+<li><h3>Pick up</h3><p>The NGO or a volunteer driver collects the food within the pickup window.</p></li>
+<li><h3>Report</h3><p>Meals served are logged, so donors see the impact of every donation.</p></li>
+</ol>
+</div></section>
+
+<section id="post"><div class="wrap two">
+<div>
+<h2>Have surplus food today?</h2>
+<p>Post it in under a minute. Your listing appears on the live board straight away, and nearby NGOs can claim it.</p>
+<p class="meta">Only list cooked food that is within its safe-to-eat time, or sealed packaged food. Keep hot food above 60&deg;C and cold food below 5&deg;C until pickup.</p>
+</div>
+<form class="post card" id="form" novalidate>
+<label class="full">Food item<input name="item" id="fItem" placeholder="e.g. Veg biryani" required></label>
+<label>Servings<input name="serv" id="fServ" type="number" min="1" max="2000" placeholder="40" required></label>
+<label>Weight (kg)<input name="kg" id="fKg" type="number" min="0.5" step="0.5" placeholder="12" required></label>
+<label>Donor name<input name="donor" id="fDonor" placeholder="Hotel Saltlake Grand" required></label>
+<label>Safe for (hours)<input name="hrs" id="fHrs" type="number" min="1" max="72" value="4" required></label>
+<label class="full">Pickup area<input name="area" id="fArea" placeholder="e.g. Salt Lake Sector V, Kolkata" required></label>
+<div class="full"><button class="btn sun" type="submit">Post to live board</button> <span class="msg" id="msg" role="status"></span></div>
+</form>
+</div></section>
+
+<section id="roles"><div class="wrap">
+<h2>One system, three kinds of helpers</h2>
+<div class="grid3">
+<div class="card"><h3>Donors</h3><p>Restaurants, hostels, caterers, wedding halls and households. Post surplus, get a pickup, and receive an impact summary.</p></div>
+<div class="card"><h3>NGOs</h3><p>Shelters, community kitchens and orphanages. Browse listings by distance and expiry, claim what you can serve, and confirm pickup.</p></div>
+<div class="card"><h3>Volunteers</h3><p>Drivers and students with a few free hours. Move food from donor to NGO and help close the gap between the two.</p></div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap two">
+<div>
+<h2>Why food waste needs a system</h2>
+<p>Surplus food is usually lost because nobody knows who needs it, and there is no time to find out. Food Cloud puts donors and NGOs on one board with a clock on every listing, so the decision takes minutes, not hours.</p>
+</div>
+<div class="card"><h3>What the system tracks</h3>
+<p>Each listing records quantity, safe-to-eat deadline, pickup location, claiming NGO and final status. Totals for meals and kilograms rescued come from completed pickups only.</p>
+<p class="meta">This page is a working demo. Listings you add are saved in your browser only.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Food Cloud &mdash; NGO &amp; Food Waste Management System. Contact: hello@foodcloud.example</div></footer>
+
+<script>
+(function(){
+var KEY="foodcloud-v1",now=function(){return Date.now()},H=3600000;
+function seed(){var t=now();return [
+{id:1,item:"Veg biryani",serv:60,kg:18,donor:"Hotel Saltlake Grand",area:"Salt Lake Sector V",exp:t+2.5*H,st:"open"},
+{id:2,item:"Bread loaves and buns",serv:80,kg:10,donor:"City Bakery, Park Street",area:"Park Street",exp:t+9*H,st:"open"},
+{id:3,item:"Dal, rice and sabzi",serv:120,kg:40,donor:"IIT-style hostel mess",area:"Kharagpur Road",exp:t+1.2*H,st:"open"},
+{id:4,item:"Fruit and vegetables",serv:50,kg:25,donor:"Sealdah Market vendor",area:"Sealdah",exp:t+20*H,st:"claimed",by:"Roti Bank Collective"},
+{id:5,item:"Wedding buffet leftovers",serv:200,kg:70,donor:"Banquet Hall Rajarhat",area:"New Town",exp:t-1*H,st:"done",by:"Asha Kitchen NGO"}]}
+var data;
+try{data=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){data=null}
+if(!Array.isArray(data))data=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function left(x){var m=Math.round((x.exp-now())/60000);if(m<=0)return"expired";var h=Math.floor(m/60);return h?h+"h "+(m%60)+"m left":m+"m left"}
+function render(){
+var el=document.getElementById("list"),ngo=document.getElementById("ngo").value;
+var vis=data.filter(function(x){return x.st!=="open"||x.exp>now()});
+vis.sort(function(a,b){var r={open:0,claimed:1,done:2};return r[a.st]-r[b.st]||a.exp-b.exp});
+if(!vis.length){el.innerHTML='<div class="empty">No food listed right now. Post surplus to start the board.</div>'}
+else el.innerHTML=vis.map(function(x){
+var urgent=x.st==="open"&&x.exp-now()<3*H;
+var tag=x.st==="done"?'<span class="tag done">Picked up</span>':x.st==="claimed"?'<span class="tag claimed">Claimed</span>':'<span class="tag'+(urgent?' urgent':'')+'">'+left(x)+'</span>';
+var act="";
+if(x.st==="open")act='<button class="btn sm" data-a="claim" data-id="'+x.id+'">Claim for '+esc(ngo)+'</button>';
+else if(x.st==="claimed")act='<button class="btn sm sun" data-a="done" data-id="'+x.id+'">Mark picked up</button>';
+var by=x.by?" &middot; "+esc(x.by):"";
+return '<div class="item"><div class="top"><strong>'+esc(x.item)+'</strong>'+tag+'</div><div class="meta">'+x.serv+' servings, '+x.kg+' kg &middot; '+esc(x.donor)+'</div><div class="meta">'+esc(x.area)+by+'</div>'+act+'</div>'}).join("");
+var meals=0,kg=0,open=0;
+data.forEach(function(x){if(x.st==="done"){meals+=x.serv;kg+=x.kg}if(x.st==="open"&&x.exp>now())open++});
+document.getElementById("sMeals").textContent=meals.toLocaleString("en-IN");
+document.getElementById("sKg").textContent=Math.round(kg).toLocaleString("en-IN");
+document.getElementById("sOpen").textContent=open;
+document.getElementById("clock").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+}
+document.getElementById("list").addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+var id=+b.dataset.id,x=data.filter(function(i){return i.id===id})[0];if(!x)return;
+if(b.dataset.a==="claim"){x.st="claimed";x.by=document.getElementById("ngo").value}
+else if(b.dataset.a==="done"){x.st="done"}
+save();render()});
+document.getElementById("ngo").addEventListener("change",render);
+document.getElementById("form").addEventListener("submit",function(e){
+e.preventDefault();
+var g=function(i){return document.getElementById(i).value.trim()},m=document.getElementById("msg");
+var item=g("fItem"),serv=+g("fServ"),kg=+g("fKg"),donor=g("fDonor"),area=g("fArea"),hrs=+g("fHrs");
+if(!item||!donor||!area||!(serv>0)||!(kg>0)||!(hrs>0)){m.className="msg err";m.textContent="Fill in every field with valid numbers, then post again.";return}
+data.push({id:now(),item:item,serv:serv,kg:kg,donor:donor,area:area,exp:now()+hrs*H,st:"open"});
+save();render();e.target.reset();document.getElementById("fHrs").value=4;
+m.className="msg";m.textContent="Posted. Your listing is on the live board.";
+document.getElementById("board").scrollIntoView({behavior:"smooth",block:"center"})});
+render();setInterval(render,60000);
+})();
+</script>
+</body>
+</html>
